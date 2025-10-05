@@ -1,0 +1,50 @@
+package jdbc;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Demo {
+
+	public static void main(String[] args) {
+		
+		String url ="jdbc:mysql://localhost:3306/demodatabase";
+		String un ="root";
+		String pwd = "root";
+		Connection con = null;
+		PreparedStatement pstmt = null;
+		ResultSet res = null;
+		Statement stmt = null;
+		
+		try
+		{
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			System.out.println("Driver loaded successfully");
+			
+			con = DriverManager.getConnection(url,un,pwd);
+			System.out.println("Connection  established");
+			
+		    String query = "delete from emp where name = 'Rob'";
+		    
+			stmt = con.createStatement();
+			
+		    System.out.println("Number of rows deleted: "+ stmt.executeUpdate(query));
+			
+		} catch (ClassNotFoundException e){
+		    System.out.println("Driver not loaded successfully");
+		    
+		} catch (SQLException e) {
+		      e.printStackTrace();
+		}
+		
+		try {
+			stmt.close();
+			con.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+	}
+}
